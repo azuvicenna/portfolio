@@ -50,11 +50,11 @@ const tiles: readonly SkillTile[] = [
     {
         title: 'Database',
         spanClass: 'lg:col-span-1',
-        gridClass: 'grid-cols-3',
+        gridClass: 'grid-cols-2',
         items: [
             { name: 'MySQL', icon: 'mysql' },
             { name: 'PostgreSQL', icon: 'postgresql' },
-            { name: 'Redis', icon: 'redis' },
+            // { name: 'Redis', icon: 'redis' },
         ],
     },
 ]
@@ -66,7 +66,7 @@ const tiles: readonly SkillTile[] = [
             <div class="text-center max-w-2xl mx-auto mb-14">
                 <span class="text-brand-700 font-bold text-xs uppercase tracking-widest">Alat kerja</span>
                 <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-2 mb-4">
-                    Keahlian teknis &amp; bahasa
+                    Keahlian teknis
                 </h2>
                 <p class="text-neutral-600 text-sm sm:text-base font-medium">
                     Teknologi yang saya pakai sehari-hari dan bahasa yang sedang diperdalam.
