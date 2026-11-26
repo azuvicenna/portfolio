@@ -3,20 +3,37 @@ import { useImageModal } from '../composables/useImageModal'
 
 const { openModal } = useImageModal()
 
-const certs = [
-    {
-        name: 'Pemrograman Dart untuk Pemula sampai Mahir - Programmer Zaman Now',
-        date: 'Okt 2026',
-        id: 'PZN-course-dart-3660-1791030600',
-        tag: 'Dart',
-        image: '/certifications/pzn-dart.png',
-    },
+type ImagePosition = 'top' | 'center' | 'bottom'
+
+interface Certificate {
+    name: string
+    date: string
+    id: string
+    tag: string
+    image: string
+    position?: ImagePosition
+}
+
+const positionClass: Record<ImagePosition, string> = {
+    top: 'object-top',
+    center: 'object-center',
+    bottom: 'object-bottom',
+}
+
+const certs: Certificate[] = [
     {
         name: 'Pemrograman Go-Lang untuk Pemula sampai Mahir - Programmer Zaman Now',
         date: 'Okt 2026',
         id: 'UC-d94c2bdc-615f-4be2-8d97-ea45a6928037',
         tag: 'Go',
         image: '/certifications/pzn-go.png',
+    },
+    {
+        name: 'Pemrograman Dart untuk Pemula sampai Mahir - Programmer Zaman Now',
+        date: 'Okt 2026',
+        id: 'PZN-course-dart-3660-1791030600',
+        tag: 'Dart',
+        image: '/certifications/pzn-dart.png',
     },
     {
         name: 'Pemrograman TypeScript untuk Pemula sampai Mahir - Programmer Zaman Now',
@@ -26,11 +43,12 @@ const certs = [
         image: '/certifications/pzn-typescript.png',
     },
     {
-        name: 'Sertifikat Pengalaman Kerja - Diskominfo Kota Tasikmalaya',
-        date: 'Nov 2025',
-        id: '400.14.5.4/054/KOMINFO/2025',
-        tag: 'SQL',
-        image: '/certifications/sertifikat-diskominfo.png',
+        name: 'Pengembang Perangkat Lunak - Badan Nasional Sertifikasi Profesi (BNSP)',
+        date: 'Okt 2026',
+        id: '62010 2514 5 0005350 2026',
+        tag: 'Software Development',
+        image: '/certifications/BNSP.png',
+        position: 'top',
     },
     {
         name: 'Database Design and Database Programming with SQL - Digital Talent Scholarship',
@@ -63,12 +81,17 @@ const certs = [
                     <div class="relative group/img cursor-zoom-in rounded-2xl overflow-hidden border border-neutral-200 bg-neutral-100"
                         @click="openModal(c.image, c.name, `Credential ID: ${c.id} • Diterbitkan ${c.date}`)">
                         <img :src="c.image" :alt="`Sertifikat ${c.name}`"
+                            :class="positionClass[c.position ?? 'center']"
                             class="w-full aspect-10/7 object-cover group-hover/img:scale-105 transition-transform duration-500"
                             loading="lazy" />
-                        <div class="absolute inset-0 bg-black/20 opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
-                            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/95 text-neutral-800 text-xs font-bold shadow-md backdrop-blur">
-                                <svg class="w-3.5 h-3.5 text-neutral-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607zM10.5 7.5v6m3-3h-6" />
+                        <div
+                            class="absolute inset-0 bg-black/20 opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
+                            <span
+                                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/95 text-neutral-800 text-xs font-bold shadow-md backdrop-blur">
+                                <svg class="w-3.5 h-3.5 text-neutral-600" fill="none" stroke="currentColor"
+                                    stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607zM10.5 7.5v6m3-3h-6" />
                                 </svg>
                                 Perbesar
                             </span>
