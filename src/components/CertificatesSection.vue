@@ -43,7 +43,7 @@ const certs: Certificate[] = [
         image: '/certifications/pzn-typescript.png',
     },
     {
-        name: 'Pengembang Perangkat Lunak - Badan Nasional Sertifikasi Profesi (BNSP)',
+        name: 'Sertifikasi Kompetensi Pemrogram (Programmer) - Badan Nasional Sertifikasi Profesi (BNSP)',
         date: 'Okt 2026',
         id: '62010 2514 5 0005350 2026',
         tag: 'Software Development',
@@ -51,18 +51,18 @@ const certs: Certificate[] = [
         position: 'top',
     },
     {
+        name: 'Sertifikat Pengalaman Kerja - Diskominfo Kota Tasikmalaya',
+        date: 'Nov 2026',
+        id: '400.14.5.4/054/KOMINFO/2025',
+        tag: 'Internship',
+        image: '/certifications/sertifikat-diskominfo.png',
+    },
+    {
         name: 'Database Design and Database Programming with SQL - Digital Talent Scholarship',
         date: 'Feb 2024',
         id: '2007340840-230/TSA/BLSDM.Kominfo/2024',
         tag: 'SQL',
         image: '/certifications/digitalent-sql.png',
-    },
-    {
-        name: 'Sertifikat Anggota Resmi IMPHNEN',
-        date: 'Nov 2026',
-        id: '@azfa_alharits',
-        tag: 'Member IMPHNEN',
-        image: '/certifications/sertifikat-imphnen.png',
     },
 ]
 </script>
@@ -80,8 +80,7 @@ const certs: Certificate[] = [
                     class="bg-white border border-neutral-200 rounded-3xl p-4 shadow-sm hover:border-brand-500/50 transition-all duration-300 flex flex-col">
                     <div class="relative group/img cursor-zoom-in rounded-2xl overflow-hidden border border-neutral-200 bg-neutral-100"
                         @click="openModal(c.image, c.name, `Credential ID: ${c.id} • Diterbitkan ${c.date}`)">
-                        <img :src="c.image" :alt="`Sertifikat ${c.name}`"
-                            :class="positionClass[c.position ?? 'center']"
+                        <img :src="c.image" :alt="`Sertifikat ${c.name}`" :class="positionClass[c.position ?? 'center']"
                             class="w-full aspect-10/7 object-cover group-hover/img:scale-105 transition-transform duration-500"
                             loading="lazy" />
                         <div
