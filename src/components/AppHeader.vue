@@ -36,9 +36,9 @@ onBeforeUnmount(() => observer?.disconnect())
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20">
                 <a href="/" class="inline-flex items-center gap-3 group focus:outline-none">
-                    <img src="https://avatars.githubusercontent.com/u/159593076?v=4" alt="Atyla Azfa Al Harits"
+                    <!-- <img src="https://avatars.githubusercontent.com/u/159593076?v=4" alt="Atyla Azfa Al Harits"
                         width="40" height="40"
-                        class="w-10 h-10 rounded-xl object-cover border border-neutral-200 bg-neutral-100 shadow-xs" />
+                        class="w-10 h-10 rounded-xl object-cover border border-neutral-200 bg-neutral-100 shadow-xs" /> -->
                     <span class="text-lg sm:text-xl font-extrabold tracking-tight text-neutral-900">
                         Atyla Azfa<span class="text-brand-600">.</span>
                     </span>
